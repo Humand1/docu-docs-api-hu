@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripts de Procesamiento de Documentos - Guía Rápida</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #2563eb;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #374151;
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .steps {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .steps ol {
+            padding-left: 20px;
+        }
+
+        .steps li {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .card h4 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .problem {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .problem h4 {
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Scripts de Procesamiento</h1>
+            <p>Sistema de Carga Automática de Documentos a Humand</p>
+        </div>
+
+        <div class="content">
+            <!-- ¿Qué hace? -->
+            <div class="section">
+                <h2>¿Qué hace el sistema?</h2>
+                <div class="highlight-box">
+                    <strong>Sube documentos (recibos) automáticamente a Humand con configuración personalizada de firmas y notificaciones.</strong>
+                    <br><br>
+                    <strong>Problema:</strong> Necesitas subir muchos recibos a Humand, configurar si requieren firma, áreas de firma, y notificaciones. Hacerlo manualmente es lento y propenso a errores.
+                    <br><br>
+                    <strong>Solución:</strong> El sistema automatiza todo el proceso de carga y configuración.
+                </div>
+            </div>
+
+            <!-- Cómo usar -->
+            <div class="section">
+                <h2>¿Cómo usarlo?</h2>
+                <div class="steps">
+                    <h3>Proceso Completo</h3>
+                    <ol>
+                        <li>Abrir el <strong>script principal</strong></li>
+                        <li><strong>Seleccionar carpeta destino</strong> donde se subirán los recibos en Humand</li>
+                        <li><strong>Ingresar prefijo</strong> para los nombres de archivos</li>
+                        <li><strong>Indicar si requiere firma</strong> o no</li>
+                        <li>Si requiere firma → <strong>seleccionar área de firma</strong></li>
+                        <li><strong>Configurar si puede firmar en disconformidad</strong> el usuario</li>
+                        <li><strong>Configurar si lleva notificación</strong> para el usuario</li>
+                        <li>El programa <strong>sube los archivos por API</strong> automáticamente</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Para qué sirve -->
+            <div class="section">
+                <h2>Casos de uso</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h4>🧾 Recibos de Sueldo</h4>
+                        <p>Carga masiva de recibos con firma obligatoria</p>
+                    </div>
+                    <div class="card">
+                        <h4>📄 Documentos Informativos</h4>
+                        <p>Documentos que no requieren firma, solo notificación</p>
+                    </div>
+                    <div class="card">
+                        <h4>📋 Formularios</h4>
+                        <p>Documentos con opción de firma en disconformidad</p>
+                    </div>
+                    <div class="card">
+                        <h4>📊 Reportes</h4>
+                        <p>Documentos con prefijos personalizados por área</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requisitos -->
+            <div class="section">
+                <h2>Requisitos importantes</h2>
+                <div class="warning-box">
+                    <strong>⚠️ Antes de empezar, verificar:</strong>
+                    <ul>
+                        <li>Archivos a subir están listos y accesibles</li>
+                        <li>Carpeta destino existe en Humand</li>
+                        <li>Usuarios destinatarios existen en Humand</li>
+                        <li>Conexión estable a internet</li>
+                        <li>Permisos de API configurados correctamente</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Problemas comunes -->
+            <div class="section">
+                <h2>Problemas comunes</h2>
+                
+                <div class="problem">
+                    <h4>❌ "Error al seleccionar carpeta destino"</h4>
+                    <strong>Solución:</strong> Verificar que la carpeta existe en Humand y tienes permisos de acceso.
+                </div>
+
+                <div class="problem">
+                    <h4>❌ "Error de conexión con API"</h4>
+                    <strong>Solución:</strong> Verificar internet y validez del token de API. Revisar configuración de conexión.
+                </div>
+
+                <div class="problem">
+                    <h4>❌ "Error al seleccionar área de firma"</h4>
+                    <strong>Solución:</strong> Asegurar que el área de firma está dentro de los límites del documento.
+                </div>
+
+                <div class="problem">
+                    <h4>❌ "Fallo en carga de archivos"</h4>
+                    <strong>Solución:</strong> Verificar que los archivos no estén corruptos y sean del formato correcto.
+                </div>
+            </div>
+
+            <!-- Beneficios -->
+            <div class="section">
+                <h2>Beneficios</h2>
+                <div class="highlight-box">
+                    <ul>
+                        <li><strong>Configuración flexible:</strong> Personaliza firmas, notificaciones y prefijos</li>
+                        <li><strong>Carga automática:</strong> Sube múltiples archivos sin intervención manual</li>
+                        <li><strong>Control de firmas:</strong> Define si requiere firma y permite disconformidad</li>
+                        <li><strong>Gestión de notificaciones:</strong> Controla si los usuarios reciben avisos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
